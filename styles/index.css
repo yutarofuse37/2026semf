@@ -505,3 +505,40 @@ div[class*='page-number'] {
   padding-bottom: 0.45rem;
 }
 
+/* Appendix proofs from 26S retain the deck's statement and equation styling. */
+.slidev-layout.anf-foundations { font-size:18px; line-height:1.45; }
+.slidev-layout.anf-foundations h1 { margin-bottom:8px !important; }
+.slidev-layout.anf-foundations h1 .cite-cf { font-size:.49em; }
+.slidev-layout.anf-foundations p { margin:8px 0; }
+.slidev-layout.anf-foundations h1 + p { margin-top:0; margin-bottom:8px; }
+.slidev-layout.anf-foundations > .cite-cf,
+.slidev-layout.anf-foundations > p > .cite-cf { font-size:13px; }
+.slidev-layout.anf-foundations .katex-display { margin:8px 0 !important; }
+.anf-foundations .stmt { padding:8px 12px; margin:9px 0; }
+.anf-foundations .stmt p { margin:5px 0; }
+.anf-foundations table { margin:10px 0; font-size:16px; line-height:1.4; }
+.anf-foundations th, .anf-foundations td { padding:6px 9px; }
+.anf-foundations .foundation-columns { display:grid; grid-template-columns:1fr 1fr; gap:23px; margin:12px 0; }
+.anf-foundations .foundation-columns > div + div { border-left:1px solid var(--st-blue-soft); padding-left:22px; }
+.anf-foundations .foundation-columns .katex-display { font-size:17px; }
+.anf-foundations .foundation-note { font-size:15px; line-height:1.4; margin:8px 0; }
+.slidev-layout.anf-foundations .foundation-note p { margin:0 !important; }
+.anf-projection-counts .foundation-columns { margin:8px 0; }
+.anf-projection-counts th, .anf-projection-counts td { padding-top:4px; padding-bottom:4px; }
+.slidev-layout.anf-projection-counts > p:last-of-type { font-size:16px; }
+.slidev-layout.anf-foundations .callout-bar { font-size:16px; line-height:1.4; margin-top:10px; padding:7px 12px; }
+
+/* Keep a fixed cut visible while comparing capacities, then average over pairs. */
+.slidev-layout.anf-stochastic-proof { font-size:18px; line-height:1.48; }
+.anf-stochastic-proof .katex { white-space:nowrap; }
+.slidev-layout.anf-stochastic-proof p { margin:10px 0; }
+.slidev-layout.anf-stochastic-proof .katex-display { margin:10px 0 !important; font-size:20px; }
+.anf-stochastic-proof .anf-cut-comparison { display:grid; grid-template-columns:1fr 1fr; gap:22px; padding:8px 0; margin:12px 0; border-top:1px solid var(--st-blue-soft); border-bottom:1px solid var(--st-blue-soft); }
+.anf-stochastic-proof .anf-cut-comparison > div + div { padding-left:20px; border-left:1px solid var(--st-blue-soft); }
+.anf-stochastic-proof .anf-cut-comparison p { font-size:16px; margin:4px 0; }
+.slidev-layout.anf-stochastic-proof .anf-cut-comparison .katex-display { font-size:17px; margin:7px 0 !important; }
+.anf-stochastic-proof .stmt { margin:12px 0; padding:8px 12px; }
+.anf-stochastic-proof .stmt p { margin:5px 0; }
+.slidev-layout.anf-stochastic-proof .stmt .katex-display { font-size:19px; }
+.slidev-layout.anf-stochastic-proof .callout-bar { font-size:16px; padding:8px 12px; margin-top:12px; }
+

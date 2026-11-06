@@ -523,21 +523,50 @@ class: roomy
 -->
 
 ---
-class: roomy
+class: roomy anf-stochastic-proof
+clicks: 0
 ---
 
-# ANFの勾配の計算
+# 同じ最小カットで，二つの容量を比べる
+
+$N=n(n-1)$．容量 $w_t$ で選んだ $s$–$r$ 最小カット $S_{sr}^{(t)}$ を固定する．
+その指示ベクトルを $g_{t,e}^{sr}=\mathbf1\{e\in\delta^+(S_{sr}^{(t)})\}$ と書く．
+
+<div class="anf-cut-comparison">
+<div>
+
+**現在の容量 $w_t$：このカットが最小**
+
+$$
+\kappa_{sr}(w_t)
+=\sum_{e\in\delta^+(S_{sr}^{(t)})}w_{t,e}
+=\langle g_t^{sr},w_t\rangle.
+$$
+
+</div>
+<div>
+
+**別の容量 $u$：このカットも候補の一つ**
+
+$$
+\kappa_{sr}(u)
+\le\sum_{e\in\delta^+(S_{sr}^{(t)})}u_e
+=\langle g_t^{sr},u\rangle.
+$$
+
+</div>
+</div>
+
+**同じカットのまま引き算する．** 任意の $u\in\Delta_E$ に対して
+
+$$
+\kappa_{sr}(u)-\kappa_{sr}(w_t)
+\le\langle g_t^{sr},u-w_t\rangle.
+$$
 
 <div class="stmt stmt-lem">
 
-**補題 1.** 各順序対 $(s,r)$ の，$w_t$ における最小カットを $S_{sr}^{(t)}$ とし
-
-$$
-g_{t,e}=\frac{1}{n(n-1)}\sum_{s\ne r}
-\mathbf1\{e\in\delta^+(S_{sr}^{(t)})\}
-$$
-
-とする．このとき
+**補題 1.** この不等式を全順序対で平均する．$g_t=\frac1N\sum_{s\ne r}g_t^{sr}$ と置くと
 
 $$
 \mathrm{ANF}(u)\le\mathrm{ANF}(w_t)+\langle g_t,u-w_t\rangle
@@ -546,64 +575,76 @@ $$
 
 </div>
 
-つまり，$g_{t,e}$ は，選んだ最小カットに辺 $e$ が現れる割合である．
-
-**証明**．各ペアで，$S_{sr}^{(t)}$ は $w_t$ で最小なので内積は $\kappa_{sr}(w_t)$ と一致し，$u$ のカットの一つなので $\kappa_{sr}(u)$ を上から抑える．全ペアで平均すると
-
-$$
-\mathrm{ANF}(u)\le\langle g_t,u\rangle
-=\mathrm{ANF}(w_t)+\langle g_t,u-w_t\rangle.
-$$
+この不等式が，$w_t$ における ANF の **優勾配の定義** である．
 
 <!--
-s,rを頂点対，tを反復番号とする．本スライドは全ペアを使う厳密版．
-次は同じ平均を不偏に推定することで1反復の計算量を減らす．
+s,rは頂点対，tは反復番号．各対で複数の最小カットがある場合には選択規則を固定する．
+容量をuに変えても，右辺ではw_tで選んだ同じカットを使う．左辺κ_sr(u)だけがuにおける全カットの最小値である．
+したがってw_tで等号，uで不等号になる．uで選び直したカットの指示ベクトルに置き換えると，この証明の固定した線形上界ではなくなる．
+カット容量の線形性から差を取れる．全順序対で平均すると，左辺はANF(u)−ANF(w_t)，右辺は〈g_t,u−w_t〉．
+これが補題1の証明であり，最小カットが一意であることやANFの微分可能性は必要ない．
+元の補題1の等式ANF(w_t)=〈g_t,w_t〉と，ANF(u)≤〈g_t,u〉も，左右の列をそれぞれ全対で平均すれば得られる．
+g_{t,e}は選んだ最小カットに辺eが現れる割合であり，0≤g_{t,e}≤1．
+全対の平均は数学上の定義．次頁のアルゴリズムでは全対のカットを実際に計算しない．
 -->
 
 ---
-class: dense
+class: roomy anf-stochastic-proof
+clicks: 0
 ---
 
-# 1ペアの最小カットの期待値
+# 最大流1回で得るベクトルの期待値
 
-順序対 $(s_k,r_k)\in\{(s,r)\in V\times V:s\neq r\}$，$\widehat g_k\in\{0,1\}^E$ とし
+これまでの抽出結果 $\mathcal H_t$ を固定すると，現在の容量 $w_t$ も決まる．
+**今回選ぶ頂点対だけをランダムにする．**
+
+**① 一つの対を計算する．** $N=n(n-1)$ 個の順序対から $(s,r)$ を一様に選ぶ．最大流1回で，前頁の最小カットの指示ベクトル $\widehat g_t=g_t^{sr}$ を得る．
+
+**② 期待値を全対の平均で書く．** 各対を選ぶ確率が $1/N$ なので，
 
 $$
-\mathcal H_t
-=\bigl((s_k,r_k),\widehat g_k\bigr)_{k<t}
-\in\bigl(\{(s,r)\in V\times V:s\neq r\}\times\{0,1\}^E\bigr)^{t-1}.
+\mathbb E[\widehat g_t\mid\mathcal H_t]
+=\sum_{s\ne r}\frac1N\,g_t^{sr}
+=g_t.
 $$
 
-$w_t=w_t(\mathcal H_t)\in\Delta_E$ であり，$\mathbb E[\,\cdot\mid\mathcal H_t]$ は $\mathcal H_t$ を固定した期待値である．
+**③ 優勾配の不等式に代入する．** 前頁で示した不等式に，②の等式を代入する．
 
 <div class="stmt stmt-lem">
 
-**補題 2.** 順序対 $(s,r)\in V\times V$，$s\neq r$ を一様に抽出し，$S_{sr}^{(t)}\in\{S\subseteq V:s\in S,\ r\notin S\}$ を $w_t$ における最小カット，$\widehat g_t\in\{0,1\}^E$ をその指示ベクトルとする．
+**補題 2.** $\mathbb E[\widehat g_t\mid\mathcal H_t]$ は，$w_t$ における ANF の優勾配である．
 
 $$
-\widehat g_{t,e}=\mathbf1\{e\in\delta^+(S_{sr}^{(t)})\}
-$$
-
-$g_t$ は補題 1 の全ペア平均とする．このとき
-
-$$
-\mathbb E[\widehat g_t\mid\mathcal H_t]=g_t.
+\mathrm{ANF}(u)
+\le\mathrm{ANF}(w_t)
++\left\langle\mathbb E[\widehat g_t\mid\mathcal H_t],\,u-w_t\right\rangle
+\quad(u\in\Delta_E).
 $$
 
 </div>
 
-**証明**．順序対 $(s,r)$ は $n(n-1)$ 通りから等確率で選ばれる．条件付き期待値は補題 1 の平均 $g_t$ に一致する．$\square$
-
 <div class="callout-bar">
 
-この指示ベクトルで更新する．最大流計算は，抽出した1ペアについて <strong>1回</strong>．
+計算するのは抽出した1対だけ．全対の平均は，期待値を評価するために使う．
 
 </div>
 
 <!--
-本章では利得の成分が0以上1以下なので，R=1で更新する．
-各ペアで複数の最小カットがある場合も，履歴に応じた選択規則を固定すればよい．
-ランダム性は頂点対の抽出に由来し，個々の最大流・最小カットは厳密に解く．
+履歴の厳密な記法はH_t=((s_k,r_k),ghat_k)_{k<t}．
+各(s_k,r_k)は{(s,r)∈V×V:s≠r}，ghat_k∈{0,1}^Eなので，
+H_t∈({(s,r)∈V×V:s≠r}×{0,1}^E)^{t−1}．条件付き期待値はこの履歴が生成するσ加法族に関するもの．
+w_t=w_t(H_t)は履歴を固定すれば定数．各対の最小カットはw_tから決まる固定規則で選ぶ．
+任意の比較配分uも固定し，今回の対の抽出についてだけ条件付き期待値を取る．
+補題1で全対を平均したベクトルと標本の条件付き期待値が一致することが証明の核心．
+同じ結論は次のように直接証明できる：
+各抽出対についてκ_sr(u)−κ_sr(w_t)≤〈ghat_t,u−w_t〉．
+左辺の条件付き期待値は(1/N)Σ_{s≠r}[κ_sr(u)−κ_sr(w_t)]=ANF(u)−ANF(w_t)．
+右辺はu,w_tが固定なので〈E[ghat_t|H_t],u−w_t〉．これが表示した優勾配不等式になる．
+最小値と期待値を交換しているのではなく，対ごとに成立する不等式を有限個の対で平均している．
+全対のg_t^{sr}は証明のために定義するだけで，実装は抽出した1対について最大流・最小カットを1回計算する．
+最大流の値（スカラー）の期待値はANF(w_t)であり，優勾配となるのは最小カット指示ベクトルの条件付き期待値である．
+個々のghat_tがANF全体の優勾配だという主張ではない．その場では抽出した対のκ_srの優勾配である．
+本章では0≤ghat_{t,e}≤1なのでR=1で更新する．
 -->
 
 ---
@@ -1258,6 +1299,29 @@ $$
 class: roomy
 ---
 
+# ACとカットの関係 <span class="cite-cf"><a href="https://dml.cz/handle/10338.dmlcz/101168" target="_blank" rel="noopener">[Fiedler 1973]</a></span>
+
+<AcCutRelaxation />
+
+<!--
+無向グラフ，非負の辺容量，組合せラプラシアンを用いる．n≥2，Sは空集合でもV全体でもない．w(δ(S))=Σ_{e∈δ(S)}w_e．
+Rayleigh商の証明：y=x−x̄1とおくとy⊥1，L(w)1=0なのでx^T L(w)x=y^T L(w)y．分母は||y||²であり，yを単位化すれば直前のXでの最小化と一致する．
+x=1_S，s=|S|とすると，辺の両端の差の二乗は境界辺で1，その他で0．よって分子はw(δ(S))．分母はs(1−s/n)²+(n−s)(s/n)²=s(n−s)/n．これが頂点数で正規化したカット容量を与える．
+この値はw(δ(S))(1/|S|+1/|V\S|)とも書け，二分割のRatioCutである．次数の総和で割るNormalized Cutとは異なる．
+0/1の非定数ベクトルは実数の非定数ベクトルに含まれるので，最小値の不等号はAC≤最小正規化カット容量．一般に等号とは限らず，通常の最小カット容量とも異なる．
+ACが大きいほど分断されにくいという説明は，すべてのSについてw(δ(S))≥λ₂(L(w))|S|(n−|S|)/nと変形すれば厳密に確認できる．
+次頁の4頂点パスでS={3,4}とすれば1_S=(0,0,1,1)．平均1/2を引くと既存例のx=(−1/2,−1/2,1/2,1/2)∈Xになり，カットの表現が変位の例につながる．このxがFiedlerベクトルだとは主張しない．
+図の数値例：4頂点パスの各辺容量は1/3で，総和1．左はx=(0,0,1,1)，平均は1/2，分子は(1/3)(0²+1²+0²)=1/3，分母は4(1/2)²=1なのでR_w(x)=1/3．このカットS={3,4}はこの例での最小RatioCutも達成する．実際，|S|=2なら境界辺は少なくとも1本なので値は1/3以上，|S|=1または3なら4/9以上．
+右はx=(0,1/3,2/3,1)という実数の割り当ての一例．平均は1/2，分子は(1/3)·3·(1/3)²=1/9，分母は1/4+1/36+1/36+1/4=5/9．従ってR_w(x)=1/5であり，1/3より小さい．各辺の値の差だけでなく，分母の変化も含めた比較である．
+右の配置がFiedlerベクトルだとは主張しない．ACはさらにすべての非定数の実数ベクトルで最小化した値なのでλ₂≤1/5．この例の厳密値は(2−√2)/3であり，1/5より真に小さい．
+図の高さは頂点に割り当てた値であり，辺の容量や物理的な長さを表していない．赤い辺は端点の値が異なる辺で，辺のそばの数字は差の絶対値．左の縦の破線はカットの境界．図は静止画でも左右の比較と数値評価が読める．
+出典：直前のFiedler (1973), Algebraic connectivity of graphs, §2の変分原理 https://dml.cz/handle/10338.dmlcz/101168 ．カットとの等式は上記の代入計算による．
+-->
+
+---
+class: roomy
+---
+
 # 変位による解釈
 
 <AcInterpretation />
@@ -1901,4 +1965,485 @@ O(log Q)回で幅<1/(2Q²)とできる．これは外側の実行可能性判定
 Grötschel–Lovász–Schrijver, Geometric Algorithms and Combinatorial Optimization, 2nd ed. (1993), Chapter 6, §6.4, https://doi.org/10.1007/978-3-642-78240-4 ．著者公開の1988年版の Theorem 6.4.1 と 6.4.9 および後者の証明でも，厳密な非空性判定・有理数復元を含む最適化を確認できる： https://www.zib.de/userpage/groetschel/pubnew/paper/groetschellovaszschrijver1988.pdf ．
 一般のコンパクト凸集合に対する厳密解の主張ではなく，この有界な有理 LP に限定した入力ビット長に関する保証である．
 以上で，ANF の厳密な最適配分を多項式時間で計算できることが示された．
+-->
+
+---
+class: roomy anf-foundations
+routeAlias: anf-convex
+clicks: 0
+---
+
+# Appendix：凸制約のもとでの ANF 最大化
+
+<span class="cite-cf"><a href="https://la-symposium.github.io/2025/la2025w_program.pdf" target="_blank" rel="noopener">[Fuse, Shimizu, Shioura 2026, §2・§5]</a></span>
+
+有向グラフ $G=(V,E)$，$n\ge2$，$m\ge1$．$N=n(n-1)$ とし，容量 $x\ge0$ に対して
+
+$$
+F(x):=\mathrm{ANF}(x)=\frac1N\sum_{s\ne t}\kappa_{st}(x),
+\qquad
+\kappa_{st}(x)=\min_{\substack{S\subseteq V\\s\in S,\ t\notin S}}
+\sum_{e\in\delta^+(S)}x_e.
+$$
+
+<div class="stmt stmt-def">
+
+**定義 A.1.** 空でないコンパクト凸集合 $X\subseteq\mathbb R_{\ge0}^E$ に対し，
+
+$$
+F_X^\star=\max_{x\in X}F(x),\qquad X^\star=\arg\max_{x\in X}F(x).
+$$
+
+</div>
+
+| 制約 | 実行可能領域 $X$ |
+| --- | --- |
+| 本発表の容量配分 | $\Delta_E=\{x\ge0:\sum_e x_e=1\}$ |
+| 既存容量 $b\ge0$ からの変更，予算 $C\ge0$ | $\{x\ge0:\lVert x-b\rVert_1\le C\}$ |
+| 容量の追加だけを許す場合 | $\{x\ge b:\sum_e(x_e-b_e)\le C\}$ |
+
+<div class="foundation-note">
+
+無向グラフでも，$\delta^+$ を $\delta$ に替えれば同じ議論が成り立つ．
+
+</div>
+
+<!--
+出典：布施祐大郎・清水伸高・塩浦昭義，Average Network Flow 最大化問題に対する近似解法，
+2025年度冬のLAシンポジウム，[26S]，2026年1月27日．提供原稿26S.pdf pp.2,7–8，Definition 2.1, Definition 5.1．
+引用リンクは公式プログラム．証明の参照元は提供された原稿である．
+原稿の無向版を有向版へ拡張する根拠は，いずれも各対の最小カット値が容量の有限個の線形関数の最小値であること．
+原稿の unordered-pair 平均は無向グラフでは本資料の ordered-pair 平均と一致する．
+原稿の実行可能領域 {x≥0:||x-b||1=C} は一般には凸でないので，ここでは不等式 ≤C を用いる．
+例えばb=(1,1), C=1では(0,1),(2,1)は等式領域に属するが，中点(1,1)は属さない．
+容量を追加する設定はx≥bを明示すれば，総追加量の等式も線形となり凸である．
+Fの単調非減少性はx≤yなら全カット容量が増加することから従う．
+容量変更の任意の実行可能xに対しx'=max{x,b}（成分ごと）は追加だけの領域に属し，F(x')≥F(x)．
+したがってこの2つの予算問題の最適値は一致する．
+b=0,C=1の場合，総容量が1未満なら任意の辺に残予算を追加できるため，単体上にも最適解が存在する．
+以後は上記の非空コンパクト凸領域を扱う．連続性を示すので最適解は存在する．
+原稿の一般凸制約は，閉性と最適解の存在を仮定すれば同じ証明が使える．コンパクト性はそれらを確保する十分条件．
+本編の容量記号wに対し，付録のxは総和1に限らない一般の容量を表す．
+-->
+
+---
+class: roomy anf-foundations
+clicks: 0
+---
+
+# ANF の凹性 <span class="cite-cf"><a href="https://la-symposium.github.io/2025/la2025w_program.pdf" target="_blank" rel="noopener">[Fuse, Shimizu, Shioura 2026, Lemma 3.1]</a></span>
+
+<div class="stmt stmt-lem">
+
+**補題 A.2.** $x,y\ge0$，$0\le\theta\le1$ に対し，
+
+$$
+F(\theta x+(1-\theta)y)\ge\theta F(x)+(1-\theta)F(y).
+$$
+
+したがって，$F$ は凹関数である．
+
+</div>
+
+**証明．** $c_x(S)=\sum_{e\in\delta^+(S)}x_e$ とする．各 $s$–$t$ カット $S$ で
+
+$$
+\begin{aligned}
+c_{\theta x+(1-\theta)y}(S)
+&=\theta c_x(S)+(1-\theta)c_y(S)\\
+&\ge\theta\kappa_{st}(x)+(1-\theta)\kappa_{st}(y).
+\end{aligned}
+$$
+
+右辺は $S$ に依存しないので，左辺を全 $s$–$t$ カットで最小化すると
+
+$$
+\kappa_{st}(\theta x+(1-\theta)y)
+\ge\theta\kappa_{st}(x)+(1-\theta)\kappa_{st}(y).
+$$
+
+全順序対で平均すれば結論を得る．$\square$
+
+<div class="callout-bar">
+
+反復の平均にも適用できる：$\displaystyle F\!\left(\frac1T\sum_{k=0}^{T-1}x_k\right)\ge\frac1T\sum_{k=0}^{T-1}F(x_k)$．
+
+</div>
+
+<!--
+26S.pdf pp.3–4, Lemma 3.1の全変数同時の凹性証明を移植．
+各座標での凹性だけから同時の凹性は結論できないので，各座標の傾きの議論は用いない．
+原稿のmin{β,x_i+γ}に対する傾きの記述は左右が逆であるが，ここで使う全変数の証明は正しい．
+有限個の線形関数の最小値なのでκ_stは連続・区分線形でもあり，Fも連続・区分線形である．
+本編「期待値での収束」で用いる，反復平均に対する凹性の不等式の根拠．
+-->
+
+---
+class: roomy anf-foundations
+clicks: 0
+---
+
+# 最小カットによる優勾配と Lipschitz 評価
+
+<span class="cite-cf"><a href="https://la-symposium.github.io/2025/la2025w_program.pdf" target="_blank" rel="noopener">[Fuse, Shimizu, Shioura 2026, §4.1・Lemma 4.1]</a></span>
+
+**優勾配の定義．** $F(y)\le F(x)+\langle g,y-x\rangle$ がすべての $y\ge0$ で成り立つとき，$g$ を $F$ の $x$ における優勾配と呼ぶ．
+
+容量 $x$ における最小カット $S_{st}$ を選ぶと，$\kappa_{st}(y)\le c_y(S_{st})$，$\kappa_{st}(x)=c_x(S_{st})$．これを全対で平均する．
+
+$$
+g_e(x)=\frac1N\sum_{s\ne t}\mathbf1\{e\in\delta^+(S_{st})\},
+\qquad
+F(y)\le\langle g(x),y\rangle
+=F(x)+\langle g(x),y-x\rangle.
+$$
+
+<div class="stmt stmt-lem">
+
+**補題 A.3.** この $g(x)$ は $0\le g_e(x)\le1$，$\|g(x)\|_2\le\sqrt m$ を満たし，
+
+$$
+|F(y)-F(x)|\le\sqrt m\,\|y-x\|_2\qquad(x,y\ge0).
+$$
+
+</div>
+
+**証明．** 各成分は $0/1$ の平均なので，$\|g(x)\|_2^2\le m$．よって
+
+$$
+F(y)-F(x)\le\langle g(x),y-x\rangle
+\le\|g(x)\|_2\|y-x\|_2\le\sqrt m\,\|y-x\|_2.
+$$
+
+$x,y$ を交換した不等式も用いればよい．$\square$　$-g(x)$ は凸関数 $-F$ の劣勾配となる．
+
+<!--
+26S.pdf pp.3–5, Definition 2.2, §4.1, Lemma 4.1．
+凹関数Fには優勾配，凸関数−Fには劣勾配という呼称を使い分ける．
+最小カットが複数あるときも，各対で任意の一つを選べる．
+gの不等式の証明は本編補題1と同じ：
+選んだS_stに対してκ_st(y)≤c_y(S_st)，κ_st(x)=c_x(S_st)．
+これらを全対で平均するとF(y)≤〈g(x),y〉，F(x)=〈g(x),x〉となる．
+この証明はx,yの容量総和を使わないため，単体に限らず非負直交象限全体で有効．
+Lipschitz評価に必要なのは，この最小カットから構成した有界な優勾配である．
+境界点の非負直交象限に相対的な「全ての優勾配」が有界だとは主張しない．
+各成分の上界1から，より一般に|F(y)−F(x)|≤||y−x||1も得られるが，ここでは射影法で使う2ノルム評価に絞る．
+-->
+
+---
+class: roomy anf-foundations
+clicks: 0
+---
+
+# 凸集合への射影と距離の評価
+
+<span class="cite-cf"><a href="https://la-symposium.github.io/2025/la2025w_program.pdf" target="_blank" rel="noopener">[Fuse, Shimizu, Shioura 2026, §2.4・§4.2]</a></span>
+
+**射影の定義．** 空でない閉凸集合 $X$ へのユークリッド射影を
+
+$$
+\Pi_X(a)=\arg\min_{z\in X}\frac12\|z-a\|_2^2
+$$
+
+とする．最小点は一意であり，$a$ から $X$ の最も近い点へ戻す操作である．
+
+<div class="stmt stmt-lem">
+
+**補題 A.4.** $p=\Pi_X(a)$ とすると，任意の $z\in X$ に対し
+
+$$
+\langle a-p,z-p\rangle\le0,\qquad
+\|p-z\|_2^2\le\|a-z\|_2^2-\|a-p\|_2^2\le\|a-z\|_2^2.
+$$
+
+</div>
+
+**証明．** 凸性から $p+\theta(z-p)\in X$（$0\le\theta\le1$）．$\theta=0$ で最小なので
+
+$$
+0\le\left.\frac{d}{d\theta}\frac12
+\|p+\theta(z-p)-a\|_2^2\right|_{\theta=0^+}
+=\langle p-a,z-p\rangle.
+$$
+
+これを次の展開に代入する．
+
+$$
+\|a-z\|_2^2
+=\|a-p\|_2^2+\|p-z\|_2^2
++2\langle a-p,p-z\rangle
+\ge\|a-p\|_2^2+\|p-z\|_2^2.\quad\square
+$$
+
+<!--
+26S.pdf pp.3,5で用いる射影の性質を，証明を補って独立に説明する．
+存在は空でない閉集合上の距離二乗のcoercivity，一意性は凸集合上の目的関数の狭義凸性による．
+本資料のXはさらにコンパクトなので存在は直ちに従う．
+原稿は射影の非拡大性を引用する．収束証明に必要なのは，実行可能な最適解zへの距離が増えないという本補題の形である．
+非凸集合にはこの証明を適用できないため，前掲の予算制約は≤を用いている．
+-->
+
+---
+class: roomy anf-foundations
+clicks: 0
+---
+
+# 射影法による加法近似 <span class="cite-cf"><a href="https://la-symposium.github.io/2025/la2025w_program.pdf" target="_blank" rel="noopener">[Fuse, Shimizu, Shioura 2026, Theorems 4.2・5.2]</a></span>
+
+初期点 $x_0\in X$，加法誤差 $\delta>0$ を与える．ある最適解 $x^\star\in X^\star$ までの距離に，既知の上界 $\|x_0-x^\star\|_2\le R$ を用意する．
+
+<div class="stmt stmt-thm">
+
+**定理 A.5.** $R>0$ とし，最小カットから得る優勾配 $g_k=g(x_k)$ を使って
+
+$$
+\alpha=\frac{\delta}{m},\qquad
+T=\left\lceil\frac{mR^2}{\delta^2}\right\rceil,\qquad
+x_{k+1}=\Pi_X(x_k+\alpha g_k)\quad(0\le k<T)
+$$
+
+と更新する．評価した点のうち最大のものを返すと
+
+$$
+x_{\mathrm{best}}\in\arg\max_{x\in\{x_0,\ldots,x_{T-1}\}}F(x)
+\quad\Longrightarrow\quad
+F(x_{\mathrm{best}})\ge F_X^\star-\delta.
+$$
+
+</div>
+
+1. **優勾配を計算する．** 各対の最小カットを求め，指示ベクトルを平均する．
+2. **容量を更新して射影する．** $x_k+\alpha g_k$ を計算し，$\Pi_X$ で制約を満たす点に戻す．
+3. **$T$ 回で終了する．** $F(x_k)=\langle g_k,x_k\rangle$ なので，最大値の記録に追加の最大流計算は要らない．
+
+$R=0$ の場合は，最適な初期点 $x_0$ をそのまま返す．
+
+<!--
+26S.pdf pp.5–8, §4.2, Algorithm 2, Theorems 4.2 and 5.2に基づく．
+原稿の適応ステップλ_k=ε/||g_k||²ではなく，||g_k||²≤mを使った固定ステップα=δ/mで同じ反復数の保証を示す．
+本編のεは相対誤差，この付録のδは加法誤差であり，混同しない．
+Rは最適解までの距離Dそのものを計算する必要はなく，事前にわかる上界でよい．
+全ての優勾配を計算すると，その最小カット容量の平均からF(x_k)も得られる．
+bestの対象はg_kを計算した0≤k<Tの点．未評価のx_Tを比較に入れない．最後の射影は省略してもよい．
+理論は射影と最小カットを厳密に計算する算術モデルであり，一般凸集合への射影の容易さを無条件には主張しない．
+-->
+
+---
+class: roomy anf-foundations
+clicks: 0
+---
+
+# 定理 A.5 の証明
+
+**① 最適解までの距離を評価する．** 補題 A.4 と $\|g_k\|_2^2\le m$ より，
+
+$$
+\begin{aligned}
+\|x_{k+1}-x^\star\|_2^2
+&\le\|x_k+\alpha g_k-x^\star\|_2^2\\
+&=\|x_k-x^\star\|_2^2
+-2\alpha\langle g_k,x^\star-x_k\rangle+\alpha^2\|g_k\|_2^2\\
+&\le\|x_k-x^\star\|_2^2
+-2\alpha\bigl(F_X^\star-F(x_k)\bigr)+\alpha^2m.
+\end{aligned}
+$$
+
+最後の行では，優勾配の不等式 $F_X^\star-F(x_k)\le\langle g_k,x^\star-x_k\rangle$ を使った．
+
+**② $T$ 回分を足す．** 距離二乗の中間項が消えるため，
+
+$$
+2\alpha\sum_{k=0}^{T-1}\bigl(F_X^\star-F(x_k)\bigr)
+\le\|x_0-x^\star\|_2^2-\|x_T-x^\star\|_2^2+T\alpha^2m
+\le R^2+T\alpha^2m.
+$$
+
+**③ 最大の反復点を選ぶ．** 最良点の誤差は全反復の平均誤差以下．②を $2\alpha T$ で割り，$\alpha=\delta/m$ と $T\ge mR^2/\delta^2$ を代入すると
+
+$$
+F_X^\star-F(x_{\mathrm{best}})
+\le\frac{R^2}{2\alpha T}+\frac{\alpha m}{2}
+=\frac{mR^2}{2\delta T}+\frac{\delta}{2}\le\delta.\qquad\square
+$$
+
+<!--
+26S.pdf pp.5–6の収束証明を，固定ステップで書き直したもの．
+原稿の可変ステップについても，正しくはΣλ_k²||g_k||²=δΣλ_k（λ_k=δ/||g_k||²）であり，
+Σλ_k²||g_k||²=Tδ²ではない．正しい恒等式を一般の重み付き評価へ代入すれば同じO(mD²/δ²)保証が得られる．
+g_k=0の場合は優勾配不等式によりその点が最適なので終了できる．固定ステップの記述ではゼロ除算が生じない．
+平均点についても補題A.2により同じ加法保証が従うが，ここでは原稿に合わせてbest iterateを出力する．
+-->
+
+---
+class: roomy anf-foundations anf-projection-counts
+clicks: 0
+---
+
+# 容量制約ごとの反復数と最大流の呼出し回数
+
+**系 A.6.** 定理 A.5 に必要な距離の上界は，次のように決められる．
+
+<div class="foundation-columns">
+<div>
+
+**総容量 $1$ の配分：$X=\Delta_E$**
+
+初期点 $x_0=\frac1m\mathbf1$ に対し，
+
+$$
+\begin{aligned}
+\|x^\star-x_0\|_2^2
+&=\|x^\star\|_2^2-\frac1m\\
+&\le\|x^\star\|_1^2-\frac1m
+=1-\frac1m\le1.
+\end{aligned}
+$$
+
+したがって $R=1$ とすればよい．
+
+</div>
+<div>
+
+**変更予算：$X=\{x\ge0:\|x-b\|_1\le C\}$**
+
+初期点 $x_0=b$ に対し，
+
+$$
+\|x^\star-b\|_2
+\le\|x^\star-b\|_1\le C.
+$$
+
+したがって $R=C$ とすればよい．
+
+追加だけの場合も同じ．$C=0$ なら $b$ を返す．
+
+</div>
+</div>
+
+| 有向グラフでの実装 | 優勾配の計算回数 $T$ | 最大流の総呼出し回数 |
+| --- | --- | --- |
+| 総容量 $1$ | $\lceil m/\delta^2\rceil$ | $N\lceil m/\delta^2\rceil$ |
+| 変更予算 $C>0$ | $\lceil mC^2/\delta^2\rceil$ | $N\lceil mC^2/\delta^2\rceil$ |
+
+<div class="foundation-note">
+
+$P_X(m)$：射影1回の費用．射影全体で高々 $T P_X(m)$，カットの集計も別途必要．
+
+</div>
+
+**$\delta$ は加法誤差．** 本編の相対誤差 $\varepsilon$ に直すには，下界 $0<L\le F_X^\star$ を用いて $\delta=\varepsilon L$ とする．
+
+<!--
+26S.pdf pp.6–8, Theorem 4.2のD≤CとTheorem 5.2の一般凸制約への拡張を，本発表の設定へ具体化．
+D≤Cは任意の最適解x*について||x*−b||2≤||x*−b||1≤Cと直接評価する．
+原稿のmin_{x*∈X*}≤min_{x∈X}という集合包含に基づく不等式は向きが逆なので使わない．
+総容量1の配分では一様初期点を使うとR²=1−1/mも使用できるが，表は簡潔なR=1の上界．
+m=1ならΔ_Eは一点であり，実際には初期点が最適．表の回数は余裕を持った有効な上界である．
+ここで数えるのは最大流の呼出しであり，実行時間ではない．各回N回の最大流で全対のcutを集める素朴な有向実装．
+最大流1回の時間をT_MFとすれば，全体はO(T[N(T_MF+n+m)+P_X(m)])という算術時間上界で評価できる．
+Xへの射影時間は別途必要．単体や予算集合への具体的な射影アルゴリズムを固定しない限り消去しない．
+無向グラフでは後掲のGomory–Hu木を使うと，1反復の最大流をn−1回に減らせる．
+F_X*−F(x)≤δ=εL≤εF_X*なのでF(x)≥(1−ε)F_X*．相対誤差への換算にはL²の逆数が反復数に入る．
+-->
+
+---
+class: roomy anf-foundations
+clicks: 0
+---
+
+# 無向グラフの Gomory–Hu 木
+
+<span class="cite-cf"><a href="https://doi.org/10.1137/0109047" target="_blank" rel="noopener">[Gomory, Hu 1961]</a></span>　<span class="cite-cf"><a href="https://doi.org/10.1137/0219009" target="_blank" rel="noopener">[Gusfield 1990]</a></span>
+
+ここからは **無向グラフ** $G$ を扱う．$\delta(S)$ は $S$ と $V\setminus S$ を結ぶ辺の集合．
+
+<div class="stmt stmt-def">
+
+**Gomory–Hu 木の定義．** 頂点集合が $V$ の容量付き木 $\mathcal T=(V,E_{\mathcal T},c)$ で，次の性質を持つものとする．$P_{\mathcal T}(s,t)$ は木上の $s$–$t$ 経路である．
+
+$$
+\kappa_{st}(x)=\min_{\ell\in P_{\mathcal T}(s,t)}c_\ell.
+$$
+
+さらに，経路上の最小容量辺 $\ell$ を除いて得る二分割は，元のグラフ $G$ の $s$–$t$ 最小カットを与える．
+
+</div>
+
+各順序対 $(s,t)$ に対し，最小容量辺を一つ固定する．
+
+$$
+\ell(s,t)\in\arg\min_{\ell\in P_{\mathcal T}(s,t)}c_\ell,\qquad
+q_\ell=\bigl|\{(s,t):s\ne t,\ \ell(s,t)=\ell\}\bigr|.
+$$
+
+同値の最小辺が複数あれば，辺の番号などで選び方を固定する．すると $\sum_{\ell\in E_{\mathcal T}}q_\ell=N$．
+
+<div class="callout-bar">
+
+この木は最大流 <strong>$n-1$ 回</strong>で構成できる．各対の最小カットを木の辺に対応させ，次頁で優勾配を集計する．
+
+</div>
+
+<!--
+26S.pdf p.6, §4.3, Algorithm 1で用いられる木の性質を明示．
+必要なのはcut-equivalent treeであり，対ごとの最小カット値だけを保存するflow-equivalent treeでは足りない．
+定義の第2の性質により，選んだ木辺を削除するだけで元のグラフの実際の最小カットを得られる．
+木辺の容量cと対の割当数qを区別する（原稿では後者をc(l)と書く）．
+無向版ANFは(1/N)Σ_{s≠t}κ_st=(1/binom(n,2))Σ_{s<t}κ_stなので，順序対のqをNで割る．
+木の構成にはGusfield (1990), Very Simple Methods for All Pairs Network Flow Analysis, SIAM J. Comput.19(1),143–155のcut-tree版を用いる．
+一次資料abstract https://epubs.siam.org/doi/10.1137/0219009 でn−1回の最小cut oracle呼出しを確認．
+構成定理自体の証明は26Sには含まれず，原論文に依拠する．次頁の集計補題はここで定義した性質から証明する．
+有向ANFの全対をn−1回で計算できるとは主張しない．
+-->
+
+---
+class: roomy anf-foundations
+clicks: 0
+---
+
+# Gomory–Hu 木から優勾配を集計する
+
+<span class="cite-cf"><a href="https://la-symposium.github.io/2025/la2025w_program.pdf" target="_blank" rel="noopener">[Fuse, Shimizu, Shioura 2026, §4.3・Algorithm 1]</a></span>
+
+<div class="stmt stmt-lem">
+
+**補題 A.7.** 原辺 $e=\{u,v\}$ ごとに次式で定める $g(x)$ は，$F$ の優勾配である．
+
+$$
+g_e(x)=\frac1N\sum_{\ell\in P_{\mathcal T}(u,v)}q_\ell.
+$$
+
+</div>
+
+**証明．** 木辺 $\ell$ を除いた二分割を $S_\ell,V\setminus S_\ell$ とすると，
+
+$$
+e=\{u,v\}\in\delta(S_\ell)
+\quad\Longleftrightarrow\quad \ell\in P_{\mathcal T}(u,v).
+$$
+
+各木辺が選ばれた回数 $q_\ell$ で全対の最小カットを集計すると，
+
+$$
+\frac1N\sum_{s\ne t}\mathbf1\{e\in\delta(S_{\ell(s,t)})\}
+=\frac1N\sum_{\ell\in P_{\mathcal T}(u,v)}q_\ell=g_e(x).
+$$
+
+最小カットの平均は優勾配を与えるので，結論が従う．$\square$
+
+<div class="callout-bar">
+
+射影法 $T$ 反復の最大流は <strong>$(n-1)T$ 回</strong>．各反復に集計 $O(n^2+mn)$ と射影が加わる．
+
+</div>
+
+<!--
+26S.pdf p.6, Algorithm 1の集計式を移植し，原辺が基本cutを横断することと木上経路の包含の同値関係から証明を補った．
+原稿Algorithm 1の出力は−Fの劣勾配なので負符号が付く．本資料はFを最大化するため正の優勾配を返す．
+各始点から木を1回探索すれば，最小容量辺の番号を伝播して全到達先へのℓ(s,t)をO(n)で求められる．全始点でO(n²)．
+各原辺eに対して木の経路を直接走査してqの和を取ればO(n)であり，全辺でO(mn)．
+したがって木の構成時間T_GHと射影時間P_X(m)を含めた算術時間はO(T[T_GH+n²+mn+P_X(m)])．
+26S Theorem 5.2の一般制約の時間上界は，掲載Algorithm 1の集計費用を明示していないためそのまま転記しない．
+さらに高速な木の集計は可能だが，ここでは原稿に掲載された全始点探索・原辺の経路走査の実装だけを評価する．
+近線形時間のGomory–Hu木構成を使う場合も，容量・確率・計算モデルの仮定と後処理を別途確認する必要がある．
 -->

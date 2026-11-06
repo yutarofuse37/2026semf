@@ -12,6 +12,7 @@ const sections = [
   { target: 'summary', title: 'まとめ' },
   { target: 'references', title: '参考文献' },
   { target: 'appendix', title: 'Appendix：ANF の厳密解法' },
+  { target: 'anf-convex', title: 'Appendix：ANF の凹性と射影法' },
 ]
 const entries = computed(() => sections.map(section => ({
   ...section,

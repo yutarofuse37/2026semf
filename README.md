@@ -2,7 +2,7 @@
 
 **Multiplicative Weights Update for Maximizing Network Connectivity**
 
-全59枚のSlidevスライドです。2ページの目次から各章へ移動できます。GitHub Pagesで閲覧・発表でき、PDFもダウンロードできます。
+全69枚のSlidevスライドです。2ページの目次から各章へ移動できます。GitHub Pagesで閲覧・発表でき、PDFもダウンロードできます。
 
 - スライド：<https://yutarofuse37.github.io/2026semf/>
 - PDF：<https://yutarofuse37.github.io/2026semf/seminar.pdf>
