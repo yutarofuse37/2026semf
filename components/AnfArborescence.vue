@@ -99,7 +99,7 @@ onBeforeUnmount(stopBuild)
 const buildCaption = computed(() => {
   if (shown.value <= 0) return '有向グラフ．根から幅優先でたどる'
   if (shown.value < buildTotal.value) return '初めて到達した頂点への辺を残す'
-  return '残った青い辺が外向き全域木 T⁺'
+  return '残った青い辺が外向き全域木 T⁺ をなす'
 })
 const inReversed = computed(() => shown.value >= 1 && shown.value <= 7)
 const inChosenCount = computed(() => Math.max(0, Math.min(5, shown.value - 1)))
@@ -111,13 +111,13 @@ const constructionCaption = computed(() => {
     if (shown.value === 1) return '② 全辺を反転し，根から探索する'
     if (shown.value <= 6) return `③ 初めて発見した頂点への辺を残す（${inChosenCount.value}/5）`
     if (shown.value === 7) return '④ 選んだ5辺だけを残す'
-    return '⑤ 元の向きに戻すと，内向き全域木 T⁻'
+    return '⑤ 元の向きに戻して，内向き全域木 T⁻ を得る'
   }
   if (shown.value === 0) return '① 外向き全域木 T⁺ の5辺から始める'
   if (shown.value <= 5) return `② 内向き全域木 T⁻ の辺を重ねる（${unionInCount.value}/5）`
   if (shown.value === 6) return '③ 共通辺を1本にまとめる（5 + 5 − 1 = 9辺）'
   if (shown.value < buildTotal.value) return `④ 各辺に容量 1/9 を配る（${capacityCount.value}/9）`
-  return '④ 9辺に容量 1/9 ずつ．総容量は1'
+  return '④ 各辺に容量 1/9 を配ると総和は1になる'
 })
 const isOut = computed(() => props.mode === 'out' || props.mode === 'cut-inside')
 // The paired diagrams receive one shared timeline from their parent figure.
@@ -130,7 +130,7 @@ const cutCaption = computed(() => {
     return [
       '① 外向き・内向きの木を用意する',
       '② 根が S の内側か外側かで場合分けする',
-      '③ S の内側から外側への経路を選ぶ',
+      '③ 集合 S の内側から外側への経路を選ぶ',
       '④ 矢印の向きに沿って経路をたどる',
       '⑤ 最初に S から出る辺を赤く残す',
       '⑥ 途中で S に入り直しても，赤い辺は残る',
@@ -139,10 +139,10 @@ const cutCaption = computed(() => {
   }
   if (cutStage.value === 0) return isOut.value ? '① 外向き全域木 T⁺ を用意する' : '① 内向き全域木 T⁻ を用意する'
   if (cutStage.value === 1) return isOut.value ? '② 根を含む頂点集合 S を固定する' : '② 根を含まない頂点集合 S を固定する'
-  if (cutStage.value === 2) return isOut.value ? '③ S の外側に終点 b を選ぶ' : '③ S の内側に始点 a を選ぶ'
+  if (cutStage.value === 2) return isOut.value ? '③ 集合 S の外側に終点 b を選ぶ' : '③ 集合 S の内側に始点 a を選ぶ'
   if (cutStage.value === 3) return isOut.value ? '④ 根から S の内側を進む' : '④ 最初に S から出る辺 e を赤く残す'
   if (cutStage.value === 4) return isOut.value ? '⑤ 最初に S から出る辺 e を赤く残す' : '⑤ 次の辺では S に入り直す'
-  if (cutStage.value === 5) return isOut.value ? '⑥ S の外側の b に到達する' : '⑥ 再び S を出て，根に到達する'
+  if (cutStage.value === 5) return isOut.value ? '⑥ 集合 S の外側の b に到達する' : '⑥ 再び S を出て，根に到達する'
   return '最初に S から出た赤い辺 e が求める1本'
 })
 const cutCurrentNode = computed(() => cutStage.value < 2 ? -1

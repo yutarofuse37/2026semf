@@ -1,8 +1,8 @@
 # 2026semf
 
-**Multiplicative Weights Update for Maximizing Network Connectivity**
+**Multiplicative Weights Update for Maximizing Algebraic Connectivity**
 
-全69枚のSlidevスライドです。2ページの目次から各章へ移動できます。GitHub Pagesで閲覧・発表でき、PDFもダウンロードできます。
+Slidevの発表資料です。2ページの目次から本編の各章へ移動できます。配布用PDFは参考文献までの本編を収録しています。
 
 - スライド：<https://yutarofuse37.github.io/2026semf/>
 - PDF：<https://yutarofuse37.github.io/2026semf/seminar.pdf>
@@ -52,12 +52,14 @@ Linuxでブラウザのシステム依存が不足する場合は `npx playwrigh
 
 ## 内容
 
-1. 勾配法の基礎
-2. Mirror descentとMWU、リグレット解析
-3. ネットワーク最適化のゲーム解釈
-4. 有向ANF / global mincut、近似保証、OPTのオーダー
-5. 無向algebraic connectivity、近似Fiedlerベクトル、計算量、OPTのオーダー
+1. 問題設定と主結果
+2. 行列 MWU による近似
+3. 各回の応答の構成
+4. 鏡像降下法によるベクトル輸送
+5. 近似保証と計算量
 
-発表者ノートは各スライド末尾のHTMLコメントに含まれ、発表者モードでも表示できます。第4章・第5章とも，辺容量の総和は1です。
+参考文献と付録「AAC の証明」は，目次から直接開けます。
+
+発表者ノートは各スライド末尾のHTMLコメントに含まれ、発表者モードでも表示できます。本編・Appendix とも，辺容量の総和は1です。
 
 元のSites版とは別のコピーです。このリポジトリの変更は元のSites版に自動反映されません。

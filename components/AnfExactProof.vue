@@ -4,7 +4,8 @@ import Katex from './Katex.vue'
 
 <template>
   <div class="exact-proof">
-    <p class="proof-context">LP の実行可能領域を <Katex expr="P" /> とする．<Katex expr="N=n(n-1),\quad d=m+N" />．<Katex expr="\operatorname{den}(r)" /> は有理数 <Katex expr="r" /> の既約分母．</p>
+    <p class="theorem-statement"><strong>定理35．</strong> ANF の最適配分を多項式時間で厳密に計算できる．</p>
+    <p class="proof-context">LP の実行可能領域を <Katex expr="P" /> とする．頂点対数を <Katex expr="N=n(n-1)" />，変数の個数を <Katex expr="d=m+N" /> とする．有理数 <Katex expr="r" /> の既約分母を <Katex expr="\operatorname{den}(r)" /> と書く．</p>
 
     <div class="proof-columns">
       <div>
@@ -19,7 +20,7 @@ import Katex from './Katex.vue'
 
       <div>
         <p class="proof-label">② 二分探索（外側）の終了と厳密化</p>
-        <p class="derivation-label">初期区間は <Katex expr="[0,1]" />．中点 <Katex expr="\tau" /> が達成可能なら下端，不可能なら上端を <Katex expr="\tau" /> にする．</p>
+        <p class="derivation-label">初期区間を <Katex expr="[0,1]" /> とする．中点 <Katex expr="\tau" /> が達成可能なら下端，不可能なら上端を <Katex expr="\tau" /> にする．</p>
         <div class="proof-math threshold"><Katex display expr="K_\tau\ne\varnothing\iff\tau\le q^\star\qquad\text{（前頁の判定）}." /></div>
         <div class="bisection-stop">
           <p><strong>二分探索の終了条件</strong>（<Katex expr="k" /> 回判定後）</p>
@@ -28,15 +29,15 @@ import Katex from './Katex.vue'
         <p class="derivation-label">分母が <Katex expr="Q" /> 以下の有理数の間隔から，区間内の最適値を特定する．</p>
         <div class="proof-math rational-gap"><Katex display expr="\substack{r\ne r',\\ \operatorname{den}(r),\operatorname{den}(r')\le Q}\ \Longrightarrow\ |r-r'|\ge Q^{-2}." /></div>
         <div class="proof-math"><Katex display expr="[\ell_k,h_k]\xrightarrow[\text{区間内で一意}]{\text{連分数}}q^\star." /></div>
-        <p class="derivation-label"><strong>全体の終了：</strong><Katex expr="q^\star" /> を復元し，<Katex expr="u=(w,z)\in K_{q^\star}" /> を得たら <Katex expr="w" /> を返す．</p>
+        <p class="derivation-label"><strong>全体の終了：</strong>最適値 <Katex expr="q^\star" /> を復元し，<Katex expr="u=(w,z)\in K_{q^\star}" /> を得たら <Katex expr="w" /> を返す．</p>
         <div class="proof-math optimality"><Katex display expr="q^\star\le\tfrac1N\textstyle\sum_{s\ne t}z_{st}\le\mathrm{ANF}(w)\le q^\star." /></div>
       </div>
     </div>
 
     <div class="runtime-block">
       <p class="runtime-label">③ 判定1回（内側）は，多項式回の分離で前頁のいずれかの結果を返す</p>
-      <p><Katex expr="B=\operatorname{poly}(d,\log Q)" />：計算中の有理数のビット数．<Katex expr="R(d,B)=\operatorname{poly}(d,B)" />：判定1回の分離回数の上限．</p>
-      <p><Katex expr="T_{\mathrm{MF}}(n,m,B)=\operatorname{poly}(n,m,B)" />：最大流1回のビット計算時間．分離1回の最大流呼出しは高々 <Katex expr="N" /> 回．</p>
+      <p>各有理数のビット数を <Katex expr="B=\operatorname{poly}(d,\log Q)" />，判定1回の分離回数の上限を <Katex expr="R(d,B)=\operatorname{poly}(d,B)" /> とする．</p>
+      <p>最大流1回のビット計算時間を <Katex expr="T_{\mathrm{MF}}(n,m,B)=\operatorname{poly}(n,m,B)" /> とする．分離1回の最大流呼出しは高々 <Katex expr="N" /> 回．</p>
       <div class="runtime-math"><Katex display expr="T_{\mathrm{total}}\le O(\log Q)\,R(d,B)\left[N T_{\mathrm{MF}}(n,m,B)+\operatorname{poly}(d,B)\right]=\operatorname{poly}(n,m)." /></div>
       <p class="proof-source">出典：<a href="https://doi.org/10.1007/978-3-642-78240-4" target="_blank" rel="noopener">Grötschel–Lovász–Schrijver（1993, §6.4–6.5）</a>．最後の点の取得1回・有理数復元も上界に含む．</p>
     </div>
@@ -46,6 +47,7 @@ import Katex from './Katex.vue'
 <style scoped>
 .exact-proof { color:#263551; font-size:15px; line-height:1.35; }
 .exact-proof p { margin:0 0 5px !important; font-size:15px; line-height:1.35; }
+.exact-proof .theorem-statement { border-left:3px solid var(--st-blue); background:var(--st-blue-bg); padding:1px 9px; margin:0 0 4px !important; font-size:17px; }
 .exact-proof .proof-context { color:#596b84; font-size:13px !important; margin-bottom:6px !important; }
 .proof-columns { display:grid; grid-template-columns:1fr 1.08fr; gap:20px; }
 .proof-columns > div + div { border-left:1px solid #cfdbed; padding-left:19px; }

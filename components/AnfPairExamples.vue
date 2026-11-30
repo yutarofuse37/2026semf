@@ -86,7 +86,7 @@ onBeforeUnmount(pause)
           </template>
           <Katex v-else expr="w_e=\tfrac14\quad(e\in E)" />
         </div>
-        <svg viewBox="0 0 380 145" role="img" :aria-label="current ? '有向サイクル1から2から3から1に、1から3への辺を追加。各辺の容量は4分の1。始点' + current.s + 'から終点' + current.t + 'への最大流量は' + (current.quarterUnits === 2 ? '2分の1' : '4分の1') + '。' : '有向サイクル1から2から3から1に、1から3への辺を追加。各辺の容量は4分の1。'">
+        <svg viewBox="0 0 380 145" role="img" :aria-label="current ? '有向サイクル1から2から3から1に、1から3への辺を追加。各辺に4分の1の容量を割り当てる。始点' + current.s + 'から終点' + current.t + 'への最大流量は' + (current.quarterUnits === 2 ? '2分の1' : '4分の1') + 'になる。' : '有向サイクル1から2から3から1に、1から3への辺を追加。各辺に4分の1の容量を割り当てる。'">
           <defs>
             <marker :id="uid + '-arrow'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 0 L 10 5 L 0 10 Z" fill="#8f9db8" />

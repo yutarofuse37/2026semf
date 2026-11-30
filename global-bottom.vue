@@ -1,8 +1,18 @@
 <script setup lang="ts">
+import { useNav } from '@slidev/client'
+import { computed } from 'vue'
+
+const { isPrintMode, isPrintWithClicks, slides, total } = useNav()
+const mainPageCount = computed(() => {
+  const appendix = slides.value.find(slide => slide.meta.slide?.frontmatter.routeAlias === 'ac-details')
+  return appendix ? appendix.no - 1 : total.value
+})
 const logoUrl = `${import.meta.env.BASE_URL}logo.png`
 </script>
 
 <template>
+  <span v-if="isPrintMode && (!isPrintWithClicks || $nav.clicks === 0)" :id="String($nav.currentPage)" class="pdf-page-anchor" aria-hidden="true" />
+  <span v-if="isPrintMode && $nav.currentPage > mainPageCount" class="pdf-appendix-page" hidden />
   <footer
     v-if="!['cover', 'section', 'intro', 'end'].includes($nav.currentLayout)"
     class="st-footer"
@@ -15,16 +25,19 @@ const logoUrl = `${import.meta.env.BASE_URL}logo.png`
       >
     </div>
     <div class="st-footer__center">
-      {{ $slidev.configs.seminar ? 'Multiplicative Weights Update for Maximizing Network Connectivity' : 'MWU for Absolute Algebraic Connectivity' }}
+      {{ $slidev.configs.title }}
     </div>
     <div class="st-footer__right">
       <span class="st-footer__authors">{{ $slidev.configs.seminar ? 'ゼミ資料' : '布施・清水' }}</span>
-      <span class="st-footer__page">{{ $nav.currentPage }} / {{ $nav.total }}</span>
+      <span v-if="$nav.currentPage <= mainPageCount" class="st-footer__page">{{ $nav.currentPage }} / {{ mainPageCount }}</span>
+      <span v-else class="st-footer__page">付録 {{ $nav.currentPage }}</span>
     </div>
   </footer>
 </template>
 
 <style scoped>
+.pdf-page-anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
+
 .st-footer {
   position: absolute;
   left: 0;
@@ -80,5 +93,11 @@ const logoUrl = `${import.meta.env.BASE_URL}logo.png`
 .st-footer__page {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
+}
+
+@media print {
+  :global(.print-slide-container:has(.pdf-appendix-page)) {
+    display: none !important;
+  }
 }
 </style>

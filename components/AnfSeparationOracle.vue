@@ -4,29 +4,29 @@ import Katex from './Katex.vue'
 
 <template>
   <div class="anf-separation">
-    <p class="oracle-context"><Katex expr="P" />：前頁の LP の実行可能領域．入力は候補点 <Katex expr="\hat u=(\hat w,\hat z)" />．</p>
+    <p class="oracle-context">前頁の LP の実行可能領域を <Katex expr="P" /> とし，候補点 <Katex expr="\hat u=(\hat w,\hat z)" /> を入力する．</p>
     <div class="oracle-columns">
       <div>
-        <p class="oracle-label">分離オラクルの出力</p>
-        <p><Katex expr="\hat u\in P" /> なら，「実行可能」と答える．</p>
-        <p><Katex expr="\hat u\notin P" /> なら，LP の制約から<br><strong>候補点が違反した線形不等式</strong>を1本返す．</p>
+        <p class="oracle-label">候補点の判定結果</p>
+        <p>候補点が <Katex expr="\hat u\in P" /> を満たせば，「実行可能」と答える．</p>
+        <p>候補点が <Katex expr="\hat u\notin P" /> を満たせば，LP の制約から<br><strong>候補点が違反した線形不等式</strong>を1本返す．</p>
         <div class="oracle-math"><Katex display expr="a^\top u\le b" /></div>
         <div class="oracle-math conditions"><Katex display expr="\begin{aligned}&a^\top u\le b&&\quad(\forall u\in P),\\&a^\top\hat u>b.\end{aligned}" /></div>
         <p>実行可能な全点では成立し，<br>候補点では成立しない．</p>
-        <p class="oracle-detail">出力は，この不等式の係数 <Katex expr="(a,b)" />．</p>
+        <p class="oracle-detail">この不等式の係数 <Katex expr="(a,b)" /> を出力する．</p>
       </div>
       <div>
         <p class="oracle-label">ANF の LP では，最小カットで見つける</p>
-        <p>非負性・総容量・<Katex expr="z" /> の上下限を先に検査．<br>これらを満たせば，各対の最小カットを求める：</p>
+        <p>非負性・総容量・<Katex expr="z" /> の上下限を先に検査．<br>これらを満たせば，各対の最小カットを求める．</p>
         <div class="oracle-math cut-choice"><Katex display expr="S^\star\in\operatorname*{argmin}_{S:\,s\in S,\ t\notin S}\textstyle\sum_{e\in\delta^+(S)}\hat w_e." /></div>
         <div class="oracle-math candidate"><Katex display expr="\hat z_{st}>\textstyle\sum_{e\in\delta^+(S^\star)}\hat w_e" /></div>
-        <p>なら，<strong>候補点が違反した線形不等式</strong></p>
+        <p>この条件を満たす候補点には，次の<strong>線形不等式</strong>を返す．</p>
         <div class="oracle-math returned"><Katex display expr="\boxed{z_{st}-\sum_{e\in\delta^+(S^\star)}w_e\le0}" /></div>
-        <p>を返す．<Katex expr="S^\star" /> を固定した <Katex expr="(w,z)" /> の線形不等式．</p>
+        <p>カット <Katex expr="S^\star" /> を固定すると，<Katex expr="(w,z)" /> の線形制約になる．</p>
       </div>
     </div>
     <div class="oracle-conclusion">
-      <p>全対で違反がなければ実行可能．<strong>分離1回：高々 <Katex expr="N=n(n-1)" /> 回の最大流．</strong></p>
+      <p>全対で違反がなければ実行可能．<strong>判定1回につき最大流計算は高々 <Katex expr="N=n(n-1)" /> 回．</strong></p>
     </div>
   </div>
 </template>

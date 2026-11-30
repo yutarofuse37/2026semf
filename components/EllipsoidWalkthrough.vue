@@ -158,17 +158,17 @@ onBeforeUnmount(pause)
         <template v-else-if="shown === 1">
           <p>楕円体の<strong>中心</strong> <Katex expr="c_0" /> を候補にする．</p>
           <div class="walk-math"><Katex expr="c_0\in K_\tau\;?" display /></div>
-          <p>LP と目標値の全制約を，分離オラクルで調べる．<br><strong>満たせば，目標値を達成した点が見つかる．</strong></p>
+          <p>中心が LP の全制約と目標値の条件を満たすか判定する．<br><strong>満たせば，目標値を達成した点が見つかる．</strong></p>
         </template>
         <template v-else-if="shown === 2">
-          <p>満たさなければ，違反した<strong>線形不等式</strong>を得る．<br><Katex expr="a,b" /> は，返された不等式の係数．</p>
+          <p>満たさなければ，違反した<strong>線形不等式</strong>を得る．<br>返された不等式の係数を <Katex expr="a,b" /> とする．</p>
           <div class="walk-math compact"><Katex expr="K_\tau\subseteq\{u:a^\top u\le b\}" display /><Katex expr="a^\top c_0>b" display /></div>
           <p class="example">例：最小カットが返す制約<br><Katex expr="z_{st}\le\sum_{e\in\delta^+(S)}w_e" /></p>
         </template>
         <template v-else-if="shown === 3">
           <p>中心 <Katex expr="c_0" /> を通る線まで<strong>切断を緩める</strong>．</p>
           <div class="walk-math compact"><Katex expr="H_0:=\{u:a^\top(u-c_0)\le0\}" display /><Katex expr="K_\tau\subseteq E_0\cap H_0" display /></div>
-          <p><Katex expr="a^\top c_0>b" /> なので，<br>青い集合はすべて残る．赤い側を除く．</p>
+          <p>中心では <Katex expr="a^\top c_0>b" /> なので，<br>青い集合はすべて残る．赤い側を除く．</p>
         </template>
         <template v-else-if="shown === 4">
           <p>残した<strong>半楕円体全体</strong>を，新しい楕円体で包む．</p>
@@ -176,14 +176,14 @@ onBeforeUnmount(pause)
           <p>この 2 次元の図では，面積が<strong>約 23% 減る</strong>．</p>
         </template>
         <template v-else-if="shown === 5">
-          <p>新しい中心 <Katex expr="c_1" /> を，分離オラクルで調べる．</p>
+          <p>新しい中心 <Katex expr="c_1" /> でも各制約を調べる．</p>
           <div class="walk-math"><Katex expr="c_1\in K_\tau\;?" display /></div>
           <p>また違反があれば，次の切断を得る．<br>今度は上側の赤い部分を除ける．</p>
         </template>
         <template v-else-if="shown === 6">
           <p>同様に，中心 <Katex expr="c_1" /> を通る半空間 <Katex expr="H_1" /> を作る．</p>
           <div class="walk-math compact"><Katex expr="K_\tau\subseteq E_1\cap H_1\subseteq E_2" display /><Katex expr="\frac{\operatorname{vol}(E_{t+1})}{\operatorname{vol}(E_t)}\le e^{-1/(2(d+1))}" display /></div>
-          <p><Katex expr="K_\tau" /> を残し，体積を一定比で減らす（<Katex expr="d\ge2" />）．<br>新しい中心を調べ，同じ操作を繰り返す．</p>
+          <p>次元が <Katex expr="d\ge2" /> なら，目標集合 <Katex expr="K_\tau" /> を残して体積を一定比で減らせる．<br>新しい中心を調べ，同じ操作を繰り返す．</p>
         </template>
         <template v-else-if="shown === 7">
           <p><strong>全制約を満たす点</strong> <Katex expr="u=(w,z)" /> を得たら終了．中心の検査で見つかった場合も含む．</p>
@@ -191,7 +191,7 @@ onBeforeUnmount(pause)
           <p>「目標値 <Katex expr="\tau" /> は<strong>達成できる</strong>」と返す．<br>二分探索では，下端を <Katex expr="\tau" /> に上げる．</p>
         </template>
         <template v-else>
-          <p class="certificate-intro"><Katex expr="a_i^\top u\le b_i" /> は <Katex expr="K_\tau" /> の制約．<br>非負の係数 <Katex expr="\lambda_i" /> を掛けて足す．</p>
+          <p class="certificate-intro">目標集合 <Katex expr="K_\tau" /> の制約を <Katex expr="a_i^\top u\le b_i" /> と書く．<br>非負の係数 <Katex expr="\lambda_i" /> を掛けて足す．</p>
           <div class="walk-math certificate"><Katex display expr="\lambda_i\ge0,\quad\sum_i\lambda_i a_i=0,\quad\sum_i\lambda_i b_i<0" /><Katex display expr="0=\sum_i\lambda_i a_i^\top u\le\sum_i\lambda_i b_i<0" /></div>
           <p>これは矛盾なので <strong><Katex expr="K_\tau=\varnothing" /></strong> と確定して終了．<br>「達成できない」と返し，上端を <Katex expr="\tau" /> に下げる．</p>
         </template>

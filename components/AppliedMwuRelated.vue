@@ -4,11 +4,11 @@ import Katex from './Katex.vue'
 
 <template>
   <div class="applied-mwu">
-    <p class="context"><Katex expr="n" /> 頂点・<Katex expr="m" /> 辺の有向グラフ．すべて <strong><Katex expr="(1-\varepsilon)" /> 近似</strong>．1 回 ＝ 1 対の最大流（最小カット）．</p>
+    <p class="context">有向グラフの頂点数を <Katex expr="n" />，辺数を <Katex expr="m" /> とする．すべて <strong><Katex expr="(1-\varepsilon)" /> 近似</strong>．各対の最大流（最小カット）計算を1回と数える．</p>
 
     <div class="main-point">
-      <p><strong>全対を計算する MWU：</strong>1 更新に <Katex expr="n(n-1)" /> 回．</p>
-      <p><strong>本発表：</strong>MWU <span class="cite-cf"><a href="https://doi.org/10.4086/toc.2012.v008a006" target="_blank" rel="noopener">[Arora, Hazan, Kale 2012]</a></span> ＋ 頂点対の一様抽出・確率解析．<strong>1 更新に 1 回</strong>．</p>
+      <p><strong>全対を計算する MWU：</strong>更新ごとに <Katex expr="n(n-1)" /> 回呼ぶ．</p>
+      <p><strong>本発表：</strong>MWU <span class="cite-cf"><a href="https://doi.org/10.4086/toc.2012.v008a006" target="_blank" rel="noopener">[Arora, Hazan, Kale 2012]</a></span> ＋ 頂点対の一様抽出・確率解析．<strong>更新ごとに1回呼ぶ</strong>．</p>
     </div>
 
     <p class="table-label">最大流の総呼出し回数</p>

@@ -5,7 +5,7 @@ const id = `directed-cut-${useId().replace(/:/g, '')}`
 </script>
 
 <template>
-  <svg viewBox="0 0 460 300" class="directed-cut" role="img" aria-label="有向カットの例。Sはsとa。Sから外へ出る赤い辺はsからbの容量2とaからtの容量3で、カット容量は5。bからaの容量7は逆向きなので数えない。">
+  <svg viewBox="0 0 460 300" class="directed-cut" role="img" aria-label="有向カットの例。集合Sは頂点sとaを含む。赤い辺はsからbとaからtに向かい、容量2と3の和がカット容量5を与える。逆向きの辺bからaの容量7は数えない。">
     <defs>
       <marker :id="`${id}-red`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#b42318" /></marker>
       <marker :id="`${id}-gray`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#7b879c" /></marker>

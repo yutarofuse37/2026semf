@@ -57,7 +57,7 @@ onBeforeUnmount(() => clearInterval(timer))
         <span>{{ zoomed ? '軌跡付近を拡大' : '配分可能な領域全体' }}</span>
         <button type="button" @click="zoomed = !zoomed" :aria-pressed="zoomed">{{ zoomed ? '全体を表示' : '軌跡を拡大' }}</button>
       </div>
-      <svg class="plot-svg" viewBox="0 0 520 375" role="img" :aria-label="`MWUの${zoomed ? '拡大' : '全体'}軌跡。反復${round}、現在の目的値${fmt(objective(current))}、平均配分の目的値${fmt(objective(average))}`">
+      <svg class="plot-svg" viewBox="0 0 520 375" role="img" :aria-label="`MWUの${zoomed ? '拡大' : '全体'}軌跡。反復${round}での目的値は${fmt(objective(current))}、平均配分での目的値は${fmt(objective(average))}となる。`">
         <defs><clipPath :id="clipId"><rect x="52" y="47" width="430" height="278" /></clipPath></defs>
         <rect x="52" y="47" width="430" height="278" fill="#f7f9fd" />
         <g :clip-path="`url(#${clipId})`">
@@ -99,7 +99,7 @@ onBeforeUnmount(() => clearInterval(timer))
           <span>辺の太さは現在の辺容量</span>
           <span class="edge-key">赤が次に増える</span>
         </div>
-        <svg class="edge-svg" viewBox="0 0 304 108" role="img" :aria-label="`3辺のパス。辺容量 ${current.map(fmt).join('、')}。次に増やす辺は ${edgeName[activeEdge]}`">
+        <svg class="edge-svg" viewBox="0 0 304 108" role="img" :aria-label="`パスの3辺に容量 ${current.map(fmt).join('、')} を割り当てた。次は辺 ${edgeName[activeEdge]} の容量を増やす。`">
           <line
             v-for="i in 3"
             :key="`e${i}`"
